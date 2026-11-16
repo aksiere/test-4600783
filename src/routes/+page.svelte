@@ -3,7 +3,6 @@
 	import { getItems, getState, addItem, selectItem, deselectItem, moveSelected } from './data.remote.js'
 	import VirtualList from '#lib/components/VirtualList.svelte'
 
-	// ?limit=500 or ?limit=all
 	const param = page.url.searchParams.get('limit')
 	const size = param === 'all' ? Infinity : +param || 20
 

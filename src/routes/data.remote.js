@@ -5,7 +5,7 @@ const file = 'src/lib/state.json'
 const read = async () => JSON.parse(await readFile(file, 'utf8'))
 
 let base
-const readBase = async () => (base ??= await (await fetch('http://localhost:3000/api/items')).json())
+const readBase = async () => (base ??= await (await fetch(`http://localhost:${process.env.PORT || 3000}/api/items`)).json())
 
 async function save(state) {
 	await writeFile(file, JSON.stringify(state))
