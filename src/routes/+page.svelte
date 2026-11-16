@@ -35,6 +35,7 @@
 
 		<VirtualList
 			items={available}
+			loading={$state.eager(left.q) !== left.q}
 			filter={(q) => (left = { q, limit: size })}
 			more={() => items.length >= left.limit && (left.limit += 20)}
 		>
